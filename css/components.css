@@ -1,0 +1,1529 @@
+/* ==========================================================================
+   ZERO-MILE MEDCONNECT — UI COMPONENTS
+   ========================================================================== */
+
+/* --- Top Navigation Header --- */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-nav);
+  background-color: var(--surface-card);
+  border-bottom: 1px solid var(--border-subtle);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: all var(--transition-normal);
+}
+
+.navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+  gap: var(--space-4);
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  text-decoration: none;
+}
+
+.brand-logo-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--primary-700), var(--primary-500));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 1.25rem;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+  position: relative;
+}
+
+.brand-logo-badge::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--critical-500);
+  border: 2px solid #ffffff;
+}
+
+.brand-titles {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-name {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--navy-900);
+  letter-spacing: -0.03em;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.brand-name span.location-tag {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  background-color: var(--primary-50);
+  color: var(--primary-700);
+  border: 1px solid var(--primary-200);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.brand-tagline {
+  font-size: 0.75rem;
+  color: var(--text-subtle);
+  font-weight: 500;
+}
+
+/* Nav Links */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  list-style: none;
+}
+
+.nav-link-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.nav-link-btn:hover {
+  color: var(--primary-700);
+  background-color: var(--primary-50);
+}
+
+.nav-link-btn.active {
+  color: var(--primary-700);
+  background-color: var(--primary-100);
+  border-color: var(--primary-200);
+}
+
+.nav-link-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* --- Hackathon Presentation Demo Mode Banner & Floating HUD --- */
+.demo-banner-sticky {
+  background: linear-gradient(90deg, #0f172a 0%, #1e293b 100%);
+  color: #ffffff;
+  padding: var(--space-2) var(--space-4);
+  font-size: 0.85rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  z-index: var(--z-demo-bar);
+  position: relative;
+}
+
+.demo-banner-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.demo-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  background: rgba(239, 68, 68, 0.2);
+  border: 1px solid rgba(239, 68, 68, 0.5);
+  border-radius: var(--radius-full);
+  font-weight: 700;
+  font-size: 0.75rem;
+  color: #fca5a5;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.demo-controls-cluster {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.demo-step-text {
+  font-size: 0.8rem;
+  color: #cbd5e1;
+  font-weight: 500;
+  max-width: 480px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.demo-step-text strong {
+  color: #38bdf8;
+}
+
+/* Floating Presentation Controller */
+.demo-hud-card {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: var(--z-demo-bar);
+  background: rgba(15, 27, 46, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: var(--radius-xl);
+  padding: var(--space-4);
+  color: #ffffff;
+  width: 360px;
+  max-width: calc(100vw - 32px);
+  transition: all var(--transition-normal);
+}
+
+.demo-hud-card.minimized {
+  width: auto;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-full);
+}
+
+.demo-hud-card.minimized .demo-hud-body,
+.demo-hud-card.minimized .demo-hud-insights {
+  display: none;
+}
+
+.demo-hud-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-3);
+}
+
+.demo-hud-card.minimized .demo-hud-header {
+  margin-bottom: 0;
+  gap: var(--space-3);
+}
+
+.demo-hud-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.demo-hud-insights {
+  margin-top: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  background: rgba(2, 132, 199, 0.15);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: var(--radius-md);
+  font-size: 0.75rem;
+  color: #bae6fd;
+  line-height: 1.4;
+}
+
+.demo-hud-insights strong {
+  color: #ffffff;
+  display: block;
+  margin-bottom: 2px;
+}
+
+/* --- Buttons & Action Elements --- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 0.65rem 1.25rem;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1;
+  border-radius: var(--radius-lg);
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.btn-sm {
+  padding: 0.45rem 0.85rem;
+  font-size: 0.8rem;
+  border-radius: var(--radius-md);
+}
+
+.btn-lg {
+  padding: 0.85rem 1.6rem;
+  font-size: 1rem;
+  font-weight: 700;
+  border-radius: var(--radius-xl);
+}
+
+.btn-xl {
+  padding: 1.1rem 2rem;
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  border-radius: var(--radius-xl);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary-600), var(--primary-700));
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+}
+.btn-primary:hover {
+  background: linear-gradient(135deg, var(--primary-700), var(--primary-800));
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.38);
+  transform: translateY(-1px);
+}
+
+.btn-critical {
+  background: linear-gradient(135deg, var(--critical-600), var(--critical-700));
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(220, 38, 38, 0.32);
+}
+.btn-critical:hover {
+  background: linear-gradient(135deg, var(--critical-700), var(--critical-800));
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(220, 38, 38, 0.45);
+  transform: translateY(-1px);
+}
+
+.btn-success {
+  background: linear-gradient(135deg, var(--success-600), var(--success-700));
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.28);
+}
+.btn-success:hover {
+  background: linear-gradient(135deg, var(--success-700), var(--success-700));
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(16, 185, 129, 0.38);
+}
+
+.btn-secondary {
+  background-color: var(--surface-card);
+  color: var(--navy-900);
+  border: 1px solid var(--border-medium);
+  box-shadow: var(--shadow-xs);
+}
+.btn-secondary:hover {
+  background-color: var(--surface-card-hover);
+  border-color: var(--primary-300);
+  color: var(--primary-700);
+}
+
+.btn-dark {
+  background-color: var(--navy-800);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.btn-dark:hover {
+  background-color: var(--navy-700);
+  color: #ffffff;
+}
+
+.btn-ghost {
+  background-color: transparent;
+  color: var(--text-muted);
+}
+.btn-ghost:hover {
+  background-color: var(--primary-50);
+  color: var(--primary-700);
+}
+
+.btn-icon {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: var(--radius-md);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* --- Cards & Surfaces --- */
+.card {
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-normal);
+}
+
+.card:hover {
+  border-color: var(--border-medium);
+  box-shadow: var(--shadow-md);
+}
+
+.card-elevated {
+  box-shadow: var(--shadow-lg);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+}
+
+.card-navy {
+  background-color: var(--surface-navy-card);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.card-navy p {
+  color: var(--text-inverse-muted);
+}
+
+.card-critical {
+  border: 2px solid var(--critical-400);
+  background-color: #fffafb;
+  box-shadow: 0 8px 24px rgba(239, 68, 68, 0.12);
+}
+
+/* Card Header, Body, Footer */
+.card-header {
+  padding: var(--space-5) var(--space-6);
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.card-navy .card-header {
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+.card-body {
+  padding: var(--space-6);
+}
+
+.card-footer {
+  padding: var(--space-4) var(--space-6);
+  border-top: 1px solid var(--border-subtle);
+  background-color: var(--surface-card-subtle);
+  border-bottom-left-radius: var(--radius-xl);
+  border-bottom-right-radius: var(--radius-xl);
+}
+
+/* --- Badges & Status Indicators --- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: var(--radius-full);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+}
+
+.badge-critical {
+  background-color: var(--critical-100);
+  color: var(--critical-700);
+  border: 1px solid var(--critical-200);
+}
+
+.badge-urgent {
+  background-color: var(--warning-100);
+  color: var(--warning-600);
+  border: 1px solid var(--warning-100);
+}
+
+.badge-success {
+  background-color: var(--success-100);
+  color: var(--success-700);
+  border: 1px solid var(--success-100);
+}
+
+.badge-primary {
+  background-color: var(--primary-100);
+  color: var(--primary-800);
+  border: 1px solid var(--primary-200);
+}
+
+.badge-neutral {
+  background-color: #f1f5f9;
+  color: #475569;
+  border: 1px solid #e2e8f0;
+}
+
+/* --- Hero Section --- */
+.hero-section {
+  padding: var(--space-12) 0 var(--space-10);
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 0%, #eff6ff 0%, var(--surface-body) 70%);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-10);
+  align-items: center;
+}
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  background-color: #ffffff;
+  border: 1px solid var(--primary-200);
+  box-shadow: var(--shadow-xs);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--primary-700);
+  margin-bottom: var(--space-4);
+}
+
+.hero-title {
+  font-size: clamp(2.2rem, 3.5vw + 1rem, 3.6rem);
+  font-weight: 800;
+  color: var(--navy-900);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  margin-bottom: var(--space-4);
+}
+
+.hero-title .highlight-red {
+  color: var(--critical-600);
+}
+
+.hero-title .highlight-blue {
+  color: var(--primary-600);
+}
+
+.hero-subtitle {
+  font-size: 1.15rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: var(--space-8);
+  max-width: 540px;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+/* --- Emergency Network Flow Visualizer --- */
+.network-card {
+  background: var(--surface-card);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-xl);
+  position: relative;
+}
+
+.network-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-5);
+}
+
+.network-node-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-3);
+  position: relative;
+}
+
+.network-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: var(--space-4) var(--space-2);
+  border-radius: var(--radius-xl);
+  background-color: var(--surface-body);
+  border: 1px solid var(--border-subtle);
+  position: relative;
+  z-index: 2;
+  transition: all var(--transition-normal);
+}
+
+.network-node.active {
+  background-color: #ffffff;
+  border-color: var(--primary-400);
+  box-shadow: 0 8px 16px rgba(37, 99, 235, 0.15);
+  transform: translateY(-2px);
+}
+
+.network-node.critical-pulse {
+  border-color: var(--critical-400);
+  box-shadow: 0 8px 16px rgba(220, 38, 38, 0.18);
+}
+
+.network-icon-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  margin-bottom: var(--space-2);
+  background-color: #ffffff;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+}
+
+.network-node-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--navy-900);
+}
+
+.network-node-sub {
+  font-size: 0.7rem;
+  color: var(--text-subtle);
+  margin-top: 2px;
+}
+
+/* SVG Line connector overlay */
+.network-svg-container {
+  position: absolute;
+  top: 50px;
+  left: 0;
+  width: 100%;
+  height: 20px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* --- Nagpur City Live Ticker --- */
+.stats-ticker-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-4);
+  margin-top: var(--space-8);
+}
+
+.stat-ticker-card {
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: var(--space-4) var(--space-5);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.stat-ticker-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-lg);
+  background-color: var(--primary-50);
+  color: var(--primary-600);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+}
+
+.stat-ticker-num {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--navy-900);
+  font-family: var(--font-mono);
+  line-height: 1;
+}
+
+.stat-ticker-label {
+  font-size: 0.75rem;
+  color: var(--text-subtle);
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+/* --- 15-Minute Pre-Arrival Alert Component --- */
+.alert-15min-banner {
+  background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 50%, #dc2626 100%);
+  color: #ffffff;
+  border-radius: var(--radius-2xl);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-emergency);
+  position: relative;
+  overflow: hidden;
+  border: 2px solid #ef4444;
+  margin-bottom: var(--space-6);
+}
+
+.alert-15min-banner::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: radial-gradient(circle at 90% 10%, rgba(255, 255, 255, 0.15), transparent 60%);
+  pointer-events: none;
+}
+
+.alert-grid {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: var(--space-6);
+  align-items: center;
+}
+
+.alert-eta-box {
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-xl);
+  padding: var(--space-4) var(--space-6);
+  text-align: center;
+  backdrop-filter: blur(8px);
+}
+
+.alert-eta-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fca5a5;
+}
+
+.alert-eta-clock {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #ffffff;
+  font-family: var(--font-mono);
+  line-height: 1;
+  margin: 4px 0;
+}
+
+.alert-patient-details {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.alert-headline {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.alert-patient-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  font-size: 0.9rem;
+  color: #fee2e2;
+  flex-wrap: wrap;
+}
+
+.alert-requirements-pill-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+
+.alert-req-pill {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+}
+
+.alert-action-column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-2);
+}
+
+/* Accepted / Confirmed Alert State */
+.alert-accepted-banner {
+  background: linear-gradient(135deg, #064e3b 0%, #047857 50%, #059669 100%);
+  border-color: #10b981;
+  box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.3), 0 12px 28px -4px rgba(16, 185, 129, 0.3);
+}
+
+/* --- Ambulance Tracking Map & Telemetry Layout --- */
+.tracking-layout-grid {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: var(--space-6);
+}
+
+.map-wrapper {
+  background: #ffffff;
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-2xl);
+  overflow: hidden;
+  height: 600px;
+  position: relative;
+  box-shadow: var(--shadow-md);
+}
+
+#nagpurEmergencyMap {
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.map-overlay-hud {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 10;
+  background: rgba(15, 23, 42, 0.88);
+  color: #ffffff;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  box-shadow: var(--shadow-lg);
+}
+
+.map-hud-stat {
+  display: flex;
+  flex-direction: column;
+}
+
+.map-hud-stat .label {
+  font-size: 0.65rem;
+  color: #94a3b8;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.map-hud-stat .val {
+  font-size: 1.1rem;
+  font-weight: 800;
+  font-family: var(--font-mono);
+  color: #38bdf8;
+}
+
+/* Journey Status Stepper */
+.journey-stepper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  position: relative;
+  margin-top: var(--space-4);
+}
+
+.journey-stepper::before {
+  content: '';
+  position: absolute;
+  top: 14px;
+  bottom: 14px;
+  left: 15px;
+  width: 2px;
+  background-color: var(--border-subtle);
+  z-index: 1;
+}
+
+.journey-step-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  position: relative;
+  z-index: 2;
+}
+
+.step-indicator-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background-color: #ffffff;
+  border: 2px solid var(--border-medium);
+  color: var(--text-subtle);
+  flex-shrink: 0;
+  transition: all var(--transition-normal);
+}
+
+.journey-step-item.completed .step-indicator-circle {
+  background-color: var(--success-500);
+  border-color: var(--success-500);
+  color: #ffffff;
+}
+
+.journey-step-item.current .step-indicator-circle {
+  background-color: var(--primary-600);
+  border-color: var(--primary-600);
+  color: #ffffff;
+  box-shadow: 0 0 0 4px var(--primary-100);
+}
+
+.journey-step-item.critical-alert .step-indicator-circle {
+  background-color: var(--critical-600);
+  border-color: var(--critical-600);
+  color: #ffffff;
+  animation: emergencyStrobe 1.5s infinite;
+}
+
+.step-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.step-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--navy-900);
+}
+
+.step-desc {
+  font-size: 0.75rem;
+  color: var(--text-subtle);
+}
+
+/* Patient Vitals Canvas HUD */
+.vitals-hud-card {
+  background: var(--navy-900);
+  color: #ffffff;
+  border-radius: var(--radius-xl);
+  padding: var(--space-4);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.vitals-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.vital-metric-tile {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-md);
+  padding: var(--space-2);
+  text-align: center;
+}
+
+.vital-metric-tile .label {
+  font-size: 0.65rem;
+  color: #94a3b8;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.vital-metric-tile .value {
+  font-size: 1.25rem;
+  font-weight: 800;
+  font-family: var(--font-mono);
+  color: #38bdf8;
+  line-height: 1.2;
+}
+
+.vital-metric-tile .unit {
+  font-size: 0.65rem;
+  color: #64748b;
+}
+
+/* --- Hospital Command Center (EOC) --- */
+.eoc-header-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.eoc-metric-card {
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: var(--space-4) var(--space-5);
+  position: relative;
+  box-shadow: var(--shadow-sm);
+}
+
+.eoc-metric-card.critical-accent {
+  border-left: 4px solid var(--critical-600);
+  background-color: #fffafa;
+}
+
+.eoc-metric-card.success-accent {
+  border-left: 4px solid var(--success-600);
+}
+
+.eoc-metric-card.blue-accent {
+  border-left: 4px solid var(--primary-600);
+}
+
+.eoc-metric-card .title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-subtle);
+  letter-spacing: 0.05em;
+}
+
+.eoc-metric-card .number {
+  font-size: 2rem;
+  font-weight: 800;
+  font-family: var(--font-mono);
+  color: var(--navy-900);
+  margin-top: 4px;
+  line-height: 1;
+}
+
+.eoc-metric-card .sub {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 6px;
+}
+
+/* EOC Two-Column Split */
+.eoc-dashboard-split {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: var(--space-6);
+}
+
+/* Inbound Patient Cards */
+.patient-inbound-card {
+  background-color: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: var(--space-4) var(--space-5);
+  margin-bottom: var(--space-3);
+  transition: all var(--transition-normal);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.patient-inbound-card:hover {
+  border-color: var(--primary-300);
+  box-shadow: var(--shadow-md);
+}
+
+.patient-inbound-card.critical-state {
+  border: 2px solid var(--critical-400);
+  background-color: #fffafb;
+  box-shadow: 0 4px 14px rgba(220, 38, 38, 0.1);
+}
+
+.patient-info-main {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.patient-avatar-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-lg);
+  background-color: var(--primary-50);
+  color: var(--primary-700);
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
+.patient-inbound-card.critical-state .patient-avatar-badge {
+  background-color: var(--critical-100);
+  color: var(--critical-700);
+}
+
+.patient-meta-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--navy-900);
+}
+
+.patient-meta-details {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* Resource Progress Bars */
+.resource-progress-unit {
+  margin-bottom: var(--space-5);
+}
+
+.resource-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--navy-900);
+  margin-bottom: 6px;
+}
+
+.resource-bar-track {
+  height: 12px;
+  background-color: #e2e8f0;
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  position: relative;
+}
+
+.resource-bar-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  transition: width 0.8s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.4s ease;
+}
+
+.resource-slots-grid {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.resource-slot {
+  height: 8px;
+  border-radius: 2px;
+  background-color: #cbd5e1;
+  transition: all var(--transition-fast);
+}
+
+.resource-slot.occupied {
+  background-color: var(--critical-500);
+}
+
+.resource-slot.available {
+  background-color: var(--success-500);
+}
+
+.resource-slot.reserved {
+  background-color: var(--warning-500);
+}
+
+/* --- Blood Connect Module --- */
+.blood-search-panel {
+  background-color: #ffffff;
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: var(--space-6);
+}
+
+.blood-type-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: var(--space-2);
+  margin: var(--space-4) 0;
+}
+
+.blood-type-btn {
+  padding: var(--space-3) var(--space-2);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-lg);
+  background-color: #ffffff;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--navy-900);
+  cursor: pointer;
+  text-align: center;
+  transition: all var(--transition-fast);
+}
+
+.blood-type-btn:hover {
+  border-color: var(--critical-400);
+  background-color: var(--critical-50);
+  color: var(--critical-700);
+}
+
+.blood-type-btn.active {
+  background-color: var(--critical-600);
+  border-color: var(--critical-600);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+}
+
+/* Donor Cards Grid */
+.donor-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: var(--space-4);
+}
+
+.donor-card {
+  background-color: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-normal);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.donor-card:hover {
+  border-color: var(--primary-300);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.donor-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-3);
+}
+
+.donor-blood-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--critical-50), var(--critical-100));
+  border: 2px solid var(--critical-300);
+  color: var(--critical-700);
+  font-size: 1.1rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+}
+
+.donor-meta {
+  display: flex;
+  flex-direction: column;
+}
+
+.donor-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--navy-900);
+}
+
+.donor-locality {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.donor-stats-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  margin: var(--space-3) 0;
+  font-size: 0.75rem;
+  color: var(--text-subtle);
+}
+
+/* Nagpur Blood Bank Inventory Table */
+.blood-inventory-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: var(--space-4);
+  font-size: 0.85rem;
+}
+
+.blood-inventory-table th {
+  background-color: var(--surface-body);
+  color: var(--text-muted);
+  font-weight: 700;
+  text-align: left;
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.blood-inventory-table td {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--navy-900);
+}
+
+.blood-inventory-table tr:hover td {
+  background-color: var(--surface-card-subtle);
+}
+
+/* --- Modals --- */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background-color: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: var(--z-modal-backdrop);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-normal);
+}
+
+.modal-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-dialog {
+  background-color: var(--surface-card);
+  border-radius: var(--radius-2xl);
+  max-width: 580px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-2xl);
+  border: 1px solid var(--border-subtle);
+  transform: translateY(20px) scale(0.96);
+  transition: transform var(--transition-smooth);
+}
+
+.modal-backdrop.open .modal-dialog {
+  transform: translateY(0) scale(1);
+}
+
+/* --- Toast Notifications --- */
+.toast-container {
+  position: fixed;
+  top: 84px;
+  right: 24px;
+  z-index: var(--z-toast);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  pointer-events: none;
+}
+
+.toast {
+  pointer-events: auto;
+  min-width: 320px;
+  max-width: 420px;
+  background-color: var(--navy-900);
+  color: #ffffff;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xl);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.toast-critical {
+  background: linear-gradient(135deg, #7f1d1d, #991b1b);
+  border-color: #ef4444;
+}
+
+.toast-success {
+  background: linear-gradient(135deg, #064e3b, #047857);
+  border-color: #10b981;
+}
+
+/* --- Form Controls --- */
+.form-group {
+  margin-bottom: var(--space-4);
+}
+
+.form-label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--navy-900);
+  margin-bottom: 6px;
+}
+
+.form-control {
+  width: 100%;
+  padding: 0.65rem 0.9rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-medium);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  color: var(--text-main);
+  background-color: #ffffff;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.form-control:focus {
+  border-color: var(--primary-500);
+  box-shadow: 0 0 0 3px var(--primary-100);
+  outline: none;
+}
+
+/* --- Mobile Bottom Sticky Action Bar --- */
+.mobile-bottom-bar {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-sticky);
+  background-color: var(--surface-card);
+  border-top: 1px solid var(--border-subtle);
+  padding: var(--space-3) var(--space-4);
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.08);
+}
+
+@media (max-width: 900px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+  .tracking-layout-grid {
+    grid-template-columns: 1fr;
+  }
+  .eoc-header-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .eoc-dashboard-split {
+    grid-template-columns: 1fr;
+  }
+  .network-node-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .stats-ticker-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .blood-type-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .mobile-bottom-bar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  .alert-grid {
+    grid-template-columns: 1fr;
+  }
+  .alert-action-column {
+    align-items: stretch;
+  }
+}
+
+/* --- Green Corridor Smart Signal Preemption Component --- */
+.green-corridor-card {
+  background: linear-gradient(135deg, #064e3b 0%, #065f46 100%);
+  border: 1px solid #10b981;
+  border-radius: var(--radius-xl);
+  padding: var(--space-4);
+  color: #ffffff;
+  box-shadow: 0 4px 16px rgba(16, 185, 129, 0.2);
+}
+
+.traffic-light-mini {
+  display: flex;
+  gap: 6px;
+  background: #0f172a;
+  padding: 6px 10px;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.signal-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  opacity: 0.3;
+}
+
+.signal-dot.red { background-color: #ef4444; }
+.signal-dot.amber { background-color: #f59e0b; }
+.signal-dot.green { background-color: #10b981; }
+
+.signal-dot.active {
+  opacity: 1;
+  box-shadow: 0 0 8px currentColor;
+}
+
+/* --- Paramedic Radio Comm Log --- */
+.radio-comm-box {
+  background: #0f172a;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-xl);
+  padding: var(--space-4);
+  color: #e2e8f0;
+  font-size: 0.8rem;
+}
+
+.radio-comm-msg {
+  padding: 8px 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border-left: 3px solid #38bdf8;
+  border-radius: 4px;
+  margin-bottom: 6px;
+}
+
+.radio-comm-msg.doctor {
+  border-left-color: #10b981;
+  background: rgba(16, 185, 129, 0.08);
+}
+
+/* --- Printable Admission Handover Slip --- */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printableAdmissionSlip, #printableAdmissionSlip * {
+    visibility: visible;
+  }
+  #printableAdmissionSlip {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+}
+
